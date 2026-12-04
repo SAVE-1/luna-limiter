@@ -73,10 +73,10 @@ These are intentionally left out to keep the project focused and manageable
 - Alternatively, you can compile, and run from CLI
 ```
 // Compile
-go build -o bin/distributed-rate-limiter.exe
+go build -o bin/rate-limiter.exe
 
 // Run
-bin/distributed-rate-limiter.exe --redisaddr "127.0.0.1:6379" --redisuser "default" --redispassword "redis123" --period 60 --reqlimit 2 --port 12600 --log_format "dev"
+bin/rate-limiter.exe --redisaddr "127.0.0.1:6379" --redisuser "default" --redispassword "redis123" --period 60 --reqlimit 2 --port 12600 --log_format "dev"
 
 /* Parameters 
 	--redisaddr::string
