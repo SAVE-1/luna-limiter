@@ -3,7 +3,7 @@
 
 > **Status:** a learning project, not production-ready.
 
-Tech used: Go, Redis, Docker, K6
+Tech used: Go, Gin, Redis, Docker, Ristretto, k6, Testcontainers, Taskfile
 
 # What is a rate limiter?
 Rate limiting is a common backend concern used to protect services, enforce fair usage, and improve overall system reliability.
