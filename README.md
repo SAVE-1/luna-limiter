@@ -1,12 +1,10 @@
-# Luna limiter
-> A Go-based rate limiter -microservice, with the goal of turning it into a distributed rate limiter
+# Luna Limiter
+
+A Go rate-limiting microservice that throttles API traffic per client using configurable rules (fixed window, Redis-backed). The long-term goal is a distributed rate limiter.
 
 > **Status:** a learning project, not production-ready.
 
-Tech used: Go, Gin, Redis, Docker, Ristretto, k6, Testcontainers, Taskfile
-
-# What is a rate limiter?
-Rate limiting is a common backend concern used to protect services, enforce fair usage, and improve overall system reliability.
+**Stack:** Go, Gin, Redis, Docker, Ristretto, k6, Testcontainers, Taskfile
 
 # Motivation
 This project was built to better understand:
