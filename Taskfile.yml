@@ -4,7 +4,8 @@ version: '3'
 
 vars:
 # vars for compilation; TODO: make injectable
-  EXENAME: distributed-rate-limiter.exe
+  EXE_EXTENSION: .exe
+  EXENAME: distributed-rate-limiter
   REDIS_ADDR: 127.0.0.1:6379
   REDIS_USER: default
   REDIS_PASS: redis123
@@ -23,7 +24,7 @@ vars:
 tasks:
   build:
     cmds:
-      - go build -o bin/{{.EXENAME}}
+      - go build -o bin/{{.EXENAME}}{{.EXE_EXTENSION}}
     silent: true
 
   run:
