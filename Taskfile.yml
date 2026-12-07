@@ -48,6 +48,13 @@ tasks:
     cmds:
       - go test --tags=integration ./...
 
+  start:docker:
+    cmds:
+      - docker compose up -d
+    
+  stop:docker:
+    cmds:
+      - docker compose down
 
 # UTILITY
   loc:
