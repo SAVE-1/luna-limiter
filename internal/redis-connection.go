@@ -106,7 +106,7 @@ func (i RedisEntry) String() string {
 
 func (h *RedisConnection) ProcessRatelimitRequest(hashName string, period int, limit int, algo string) (RedisResponse, error) {
 	if h.RedisClient == nil {
-		h.Logger.Error("ERROR: RedisClient is NIL!")
+		h.Logger.Error("ERROR: RedisClient is nil!")
 		return RedisResponse{}, errors.New("redis client not initialized")
 	}
 	ctx := context.Background()
@@ -117,29 +117,23 @@ func (h *RedisConnection) ProcessRatelimitRequest(hashName string, period int, l
 
 	algorithm := h.LuaScripts.ratelimitAlgorithmFactory(algo)
 
-	t, err := algorithm.Run(ctx, h.RedisClient, []string{hashName}, values...).Result()
+	res, err := algorithm.Run(ctx, h.RedisClient, []string{hashName}, values...).Result()
 
 	if err != nil {
-		h.Logger.Error("error with redis")
+		h.Logger.Error("error with redis", zap.Error(err))
 		return RedisResponse{}, err
 	}
 
-	values = t.([]interface{})
+	cast_values, ok := res.([]interface{})
 
-	l := values[0].(int64)
+    if !ok || len(cast_values) != 5 {
+        return RedisResponse{}, fmt.Errorf("unexpected script result: %#v", res)
+    }
 
-	var passes bool
-	if l == 1 {
-		passes = true
-	} else {
-		passes = false
-	}
-
-	hitCount := values[1].(int64)
-
-	firstHit := values[2].(int64)
-
-	remaining := values[3].(int64)
+	passes := does_pass(cast_values[0].(int64))
+	hitCount := cast_values[1].(int64)
+	firstHit := cast_values[2].(int64)
+	remaining := cast_values[3].(int64)
 
 	e.Passes = passes
 	e.HitCount = hitCount
@@ -147,6 +141,11 @@ func (h *RedisConnection) ProcessRatelimitRequest(hashName string, period int, l
 	e.Remaining = remaining
 
 	return e, nil
+}
+
+// I was thinking of leaf functions, this should be one, so I'm pretty sure it is going to get inlined, so no perf penalty here
+func does_pass(t int64) bool {
+	return t == 1
 }
 
 // https://redis.uptrace.dev/guide/lua-scripting.html#redis-script
