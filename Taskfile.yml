@@ -76,3 +76,11 @@ tasks:
     cmds:
       - docker cp internal/scripts/{{.FIXED_WINDOW_FILE}} {{.INSTANCE_NAME}}:/tmp/{{.FIXED_WINDOW_FILE}}
       - docker exec -it -e REDISCLI_AUTH={{.REDIS_PASS}} {{.INSTANCE_NAME}} redis-cli --ldb --eval /tmp/{{.FIXED_WINDOW_FILE}} {{.KEY}} , {{.PERIOD}} {{.REQ_LIMIT}}
+
+  show-redis-log:
+    desc: Read Redis log in console
+    interactive: true
+    cmds:
+      - docker exec -it -e REDISCLI_AUTH={{.REDIS_PASS}} {{.INSTANCE_NAME}} redis-cli monitor
+
+
